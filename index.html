@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- face-api.js library from CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📸 Face Recognition Attendance System</h1>
+            <p>Offline • Camera-Based • Auto Role Assignment</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="register">Register</button>
+            <button class="tab-btn" data-tab="attendance">Attendance</button>
+            <button class="tab-btn" data-tab="logs">Logs</button>
+            <button class="tab-btn" data-tab="manage">Manage</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div class="tab-content">
+            
+            <!-- Register Tab -->
+            <div class="tab-pane active" id="register">
+                <div class="card">
+                    <h2>Register New Face</h2>
+                    
+                    <div class="camera-select">
+                        <label for="registerCamera">Select Camera:</label>
+                        <select id="registerCamera">
+                            <option value="">Loading cameras...</option>
+                        </select>
+                    </div>
+
+                    <div class="video-container">
+                        <video id="registerVideo" autoplay muted playsinline></video>
+                        <canvas id="registerCanvas"></canvas>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userName">Name:</label>
+                        <input type="text" id="userName" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userAge">Age:</label>
+                        <input type="number" id="userAge" placeholder="Enter age" min="1" max="120" required>
+                    </div>
+
+                    <div class="role-display" id="roleDisplay"></div>
+
+                    <button class="btn btn-primary" id="captureBtn">Capture & Register Face</button>
+                    <div class="status-msg" id="registerStatus"></div>
+                </div>
+            </div>
+
+            <!-- Attendance Tab -->
+            <div class="tab-pane" id="attendance">
+                <div class="card">
+                    <h2>Mark Attendance</h2>
+                    
+                    <div class="camera-select">
+                        <label for="attendanceCamera">Select Camera:</label>
+                        <select id="attendanceCamera">
+                            <option value="">Loading cameras...</option>
+                        </select>
+                    </div>
+
+                    <div class="video-container">
+                        <video id="attendanceVideo" autoplay muted playsinline></video>
+                        <canvas id="attendanceCanvas"></canvas>
+                    </div>
+
+                    <button class="btn btn-primary" id="startAttendanceBtn">Start Face Detection</button>
+                    <button class="btn btn-secondary" id="stopAttendanceBtn" style="display:none;">Stop Detection</button>
+                    
+                    <div class="attendance-notification" id="attendanceNotification"></div>
+                    <div class="status-msg" id="attendanceStatus"></div>
+                </div>
+            </div>
+
+            <!-- Logs Tab -->
+            <div class="tab-pane" id="logs">
+                <div class="card">
+                    <h2>Attendance Logs</h2>
+                    
+                    <button class="btn btn-secondary" id="exportCsvBtn">Export as CSV</button>
+                    
+                    <div class="logs-section">
+                        <h3>👨‍🎓 Students</h3>
+                        <table class="logs-table" id="studentLogsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Role</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentLogsBody">
+                                <tr><td colspan="4">No student attendance records</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="logs-section">
+                        <h3>👔 Staff</h3>
+                        <table class="logs-table" id="staffLogsTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Role</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffLogsBody">
+                                <tr><td colspan="4">No staff attendance records</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Tab -->
+            <div class="tab-pane" id="manage">
+                <div class="card">
+                    <h2>Manage Data</h2>
+                    
+                    <div class="manage-section">
+                        <h3>Registered Users</h3>
+                        <div id="usersList"></div>
+                        <button class="btn btn-danger" id="clearUsersBtn">Clear All Users</button>
+                    </div>
+
+                    <div class="manage-section">
+                        <h3>Attendance Records</h3>
+                        <p id="recordCount">0 attendance records</p>
+                        <button class="btn btn-danger" id="clearLogsBtn">Clear All Logs</button>
+                    </div>
+
+                    <div class="manage-section">
+                        <h3>System Info</h3>
+                        <p id="systemInfo">Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
